@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Companies | Digital Business Hub</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+.page-hero{min-height:55vh;background:url('images/background.jpg') center center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 5% 60px;position:relative}
+.page-hero::before{content:'';position:absolute;inset:0;background:rgba(10,15,40,.75)}
+.page-hero-content{position:relative;z-index:1;max-width:720px;margin:0 auto}
+.page-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(37,99,235,.25);border:1px solid rgba(37,99,235,.4);color:#93c5fd;padding:5px 16px;border-radius:99px;font-size:12px;font-weight:700;margin-bottom:22px;letter-spacing:.04em}
+.page-hero h1{font-size:clamp(32px,5vw,56px);font-weight:800;color:#fff;line-height:1.15;margin-bottom:16px}
+.page-hero p{font-size:clamp(15px,2vw,18px);color:rgba(255,255,255,.72);line-height:1.75}
+.pg-section{padding:80px 5%}
+.pg-section.gray{background:#f8fafc}
+.pg-inner{max-width:1200px;margin:0 auto}
+.sec-label{display:inline-flex;align-items:center;gap:6px;background:#eff6ff;color:#2563eb;padding:5px 14px;border-radius:99px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:14px}
+.sec-title{font-size:clamp(26px,4vw,40px);font-weight:800;color:#0f172a;margin-bottom:12px;line-height:1.2}
+.sec-sub{font-size:16px;color:#64748b;max-width:560px;line-height:1.75}
+.text-center{text-align:center}.text-center .sec-sub{margin:0 auto}
+/* Search */
+.search-bar{display:flex;gap:12px;max-width:560px;margin:32px auto 0;flex-wrap:wrap}
+.search-bar input{flex:1;padding:12px 18px;border:1.5px solid #e2e8f0;border-radius:10px;font-size:14px;color:#0f172a;outline:none;background:#fff;transition:border-color .15s;font-family:inherit}
+.search-bar input:focus{border-color:#2563eb}
+.search-bar button{padding:12px 22px;background:#2563eb;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;transition:opacity .15s}
+.search-bar button:hover{opacity:.88}
+/* Companies grid */
+.co-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;margin-top:32px}
+.co-card{background:#fff;border-radius:16px;padding:28px;box-shadow:0 1px 8px rgba(0,0,0,.07);border:1.5px solid #f1f5f9;transition:all .2s;display:flex;flex-direction:column;gap:16px}
+.co-card:hover{border-color:#bfdbfe;transform:translateY(-3px);box-shadow:0 10px 28px rgba(37,99,235,.1)}
+.co-card-top{display:flex;align-items:center;gap:14px}
+.co-av{width:52px;height:52px;border-radius:13px;background:linear-gradient(135deg,#eff6ff,#dbeafe);color:#2563eb;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid #e0e7ff}
+.co-info h3{font-size:16px;font-weight:700;color:#0f172a;margin-bottom:3px}
+.co-info .industry{font-size:12px;color:#64748b;font-weight:500}
+.co-meta{display:flex;flex-wrap:wrap;gap:8px}
+.co-chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:#64748b;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:3px 10px}
+.co-desc{font-size:13px;color:#64748b;line-height:1.75;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.co-card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:14px;border-top:1px solid #f1f5f9}
+.jobs-badge{background:#eff6ff;color:#2563eb;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px}
+.co-btn{display:inline-flex;align-items:center;gap:5px;padding:8px 18px;background:#2563eb;color:#fff;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;transition:all .15s}
+.co-btn:hover{background:#1d4ed8;transform:translateY(-1px)}
+.verified-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;background:#f0fdf4;color:#16a34a;border:1px solid #bbf7d0}
+/* Loading / empty */
+.loading{text-align:center;padding:60px;color:#94a3b8}
+.loading .spin{font-size:40px;animation:spin 1s linear infinite;display:block;margin-bottom:12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.empty-state{text-align:center;padding:72px 24px;background:#fff;border-radius:14px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.empty-state .ei{font-size:64px;margin-bottom:16px}
+.empty-state h3{font-size:18px;font-weight:700;color:#0f172a;margin-bottom:8px}
+.empty-state p{font-size:14px;color:#64748b}
+/* Why join */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+@media(max-width:768px){.why-grid{grid-template-columns:1fr}}
+.why-card{background:#fff;border-radius:16px;padding:28px;box-shadow:0 1px 8px rgba(0,0,0,.06);border:1.5px solid #f1f5f9;text-align:center;transition:all .2s}
+.why-card:hover{border-color:#bfdbfe;transform:translateY(-3px)}
+.why-icon{font-size:40px;margin-bottom:16px;display:block}
+.why-card h3{font-size:17px;font-weight:700;color:#0f172a;margin-bottom:10px}
+.why-card p{font-size:14px;color:#64748b;line-height:1.75}
+/* CTA */
+.cta-section{background:url('images/background.jpg') center center/cover no-repeat;padding:100px 5%;text-align:center;position:relative}
+.cta-section::before{content:'';position:absolute;inset:0;background:rgba(10,15,40,.80)}
+.cta-inner{position:relative;z-index:1;max-width:700px;margin:0 auto}
+.cta-section h2{font-size:clamp(26px,4vw,44px);font-weight:800;color:#fff;margin-bottom:14px;line-height:1.2}
+.cta-section p{font-size:17px;color:rgba(255,255,255,.7);margin-bottom:36px;line-height:1.75}
+.cta-btns{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.cta-btn-main{padding:14px 36px;background:#fff;color:#1e3a8a;border-radius:11px;font-size:16px;font-weight:800;text-decoration:none;transition:all .2s}
+.cta-btn-main:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.3)}
+.cta-btn-sec{padding:14px 32px;background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.2);border-radius:11px;font-size:16px;font-weight:600;text-decoration:none;transition:all .2s}
+.cta-btn-sec:hover{background:rgba(255,255,255,.2)}
+</style>
+</head>
+<body>
+<div id="header"></div>
+
+<!-- HERO -->
+<section class="page-hero">
+    <div class="page-hero-content">
+        <div class="page-badge">🏢 Partner Companies</div>
+        <h1>Companies Hiring on Our Platform</h1>
+        <p>Explore verified companies actively posting jobs and internships for students. All companies are reviewed and approved by our team.</p>
+    </div>
+</section>
+
+<!-- COMPANIES LIST -->
+<section class="pg-section">
+    <div class="pg-inner">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:8px">
+            <div>
+                <div class="sec-label">✅ Verified Companies</div>
+                <h2 class="sec-title">Our Industry Partners</h2>
+                <p class="sec-sub">These companies are actively hiring students through Digital Business Hub.</p>
+            </div>
+        </div>
+        <div class="search-bar">
+            <input type="text" id="coSearch" placeholder="Search by company name or industry...">
+            <button onclick="searchCompanies()">🔍 Search</button>
+        </div>
+        <div class="co-grid" id="coGrid">
+            <div class="loading"><span class="spin">⏳</span><p>Loading companies...</p></div>
+        </div>
+        <div id="noResults" style="display:none">
+            <div class="empty-state">
+                <div class="ei">🏢</div>
+                <h3>No companies found</h3>
+                <p>Try a different search term or check back later as new companies join.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WHY JOIN -->
+<section class="pg-section gray">
+    <div class="pg-inner text-center">
+        <div class="sec-label">🌟 Why Join?</div>
+        <h2 class="sec-title">Why Companies Choose Us</h2>
+        <p class="sec-sub">Hundreds of companies trust Digital Business Hub to find their next hire.</p>
+        <div class="why-grid">
+            <div class="why-card">
+                <span class="why-icon">🎓</span>
+                <h3>Access Top Talent</h3>
+                <p>Connect with skilled students from top universities across Ethiopia who are ready to work.</p>
+            </div>
+            <div class="why-card">
+                <span class="why-icon">⚡</span>
+                <h3>Fast Hiring Process</h3>
+                <p>Post a job, review applicants with full profiles and CVs, and hire — all in one platform.</p>
+            </div>
+            <div class="why-card">
+                <span class="why-icon">🔒</span>
+                <h3>Trusted & Verified</h3>
+                <p>All companies are manually verified by our admin team, ensuring a safe environment for students.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="cta-inner">
+        <h2>Want to Join Our Network?</h2>
+        <p>Register your company and start posting jobs to reach thousands of talented students.</p>
+        <div class="cta-btns">
+            <a href="register.html?type=company" class="cta-btn-main">🏢 Register Your Company</a>
+            <a href="contact.html" class="cta-btn-sec">Contact Us →</a>
+        </div>
+    </div>
+</section>
+
+<div id="footer"></div>
+<script src="js/script.js"></script>
+<script>
+let allCompanies = [];
+
+fetch('/digital_business_hub/backend/public-companies.php')
+    .then(r => r.json())
+    .then(data => {
+        allCompanies = data;
+        renderCompanies(data);
+    })
+    .catch(() => {
+        document.getElementById('coGrid').innerHTML = `
+            <div class="empty-state" style="grid-column:1/-1">
+                <div class="ei">🏢</div>
+                <h3>Could not load companies</h3>
+                <p>Please try again later.</p>
+            </div>`;
+    });
+
+function renderCompanies(companies) {
+    const grid = document.getElementById('coGrid');
+    const noRes = document.getElementById('noResults');
+
+    if (!companies.length) {
+        grid.innerHTML = '';
+        noRes.style.display = '';
+        return;
+    }
+
+    noRes.style.display = 'none';
+    grid.innerHTML = companies.map(co => {
+        const initial = (co.company_name || 'C').charAt(0).toUpperCase();
+        const desc    = co.description ? co.description.substring(0, 100) + (co.description.length > 100 ? '…' : '') : 'A verified company on Digital Business Hub.';
+        const website = co.website ? `<a href="${co.website}" target="_blank" class="co-chip" style="color:#2563eb;border-color:#bfdbfe">🌐 Website</a>` : '';
+        const loginUrl = '/digital_business_hub/frontend/login.html';
+
+        return `
+        <div class="co-card">
+            <div class="co-card-top">
+                <div class="co-av">${initial}</div>
+                <div class="co-info">
+                    <h3>${escHtml(co.company_name || '—')}</h3>
+                    <div class="industry">${escHtml(co.industry || 'Company')}</div>
+                </div>
+                <span class="verified-badge" style="margin-left:auto">✅ Verified</span>
+            </div>
+            <div class="co-meta">
+                ${co.location ? `<span class="co-chip">📍 ${escHtml(co.location)}</span>` : ''}
+                ${co.industry  ? `<span class="co-chip">🏭 ${escHtml(co.industry)}</span>`  : ''}
+                ${website}
+            </div>
+            <p class="co-desc">${escHtml(desc)}</p>
+            <div class="co-card-foot">
+                <span class="jobs-badge">💼 ${co.live_jobs} live job${co.live_jobs != 1 ? 's' : ''}</span>
+                <a href="${loginUrl}" class="co-btn">View Jobs →</a>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+function escHtml(str) {
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function searchCompanies() {
+    const q = document.getElementById('coSearch').value.toLowerCase().trim();
+    if (!q) { renderCompanies(allCompanies); return; }
+    const filtered = allCompanies.filter(c =>
+        (c.company_name || '').toLowerCase().includes(q) ||
+        (c.industry     || '').toLowerCase().includes(q) ||
+        (c.location     || '').toLowerCase().includes(q)
+    );
+    renderCompanies(filtered);
+}
+
+document.getElementById('coSearch').addEventListener('keyup', searchCompanies);
+</script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Profile | Digital Business Hub</title>
+
+<!-- GLOBAL CSS -->
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+/* ================= PROFILE LAYOUT ================= */
+.profile-container{
+    display:grid;
+    grid-template-columns: 300px 1fr;
+    gap:25px;
+    margin-top:30px;
+}
+
+/* PROFILE CARD */
+.profile-card{
+    background:#fff;
+    padding:20px;
+    border-radius:14px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.06);
+    text-align:center;
+}
+
+.profile-img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:15px;
+    border:3px solid #0d47a1;
+}
+
+/* INFO SECTION */
+.info-section{
+    background:#fff;
+    padding:20px;
+    border-radius:14px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.06);
+}
+
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+    margin-top:15px;
+}
+
+.info-box{
+    padding:15px;
+    border-radius:10px;
+    background:#f4f7fb;
+}
+
+/* SKILLS */
+.skills span{
+    display:inline-block;
+    background:#0d47a1;
+    color:white;
+    padding:5px 10px;
+    border-radius:20px;
+    margin:5px 5px 0 0;
+    font-size:12px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ================= GLOBAL HEADER ================= -->
+<div id="header"></div>
+
+<!-- ================= HERO ================= -->
+<section class="hero" style="min-height:40vh;">
+
+    <div class="hero-content">
+
+        <h1>My Profile</h1>
+
+        <p>
+            Manage your personal information, skills, and professional activity.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ================= PROFILE SECTION ================= -->
+<section>
+
+    <div class="profile-container">
+
+        <!-- LEFT PROFILE CARD -->
+        <div class="profile-card">
+
+            <img src="https://via.placeholder.com/120" class="profile-img">
+
+            <h3>Student Name</h3>
+            <p>Software Engineering Student</p>
+
+            <br>
+
+            <button class="btn">Edit Profile</button>
+
+        </div>
+
+        <!-- RIGHT INFO -->
+        <div class="info-section">
+
+            <h2 class="section-title">Personal Information</h2>
+
+            <div class="info-grid">
+
+                <div class="info-box">
+                    <strong>Email</strong>
+                    <p>student@example.com</p>
+                </div>
+
+                <div class="info-box">
+                    <strong>University</strong>
+                    <p>Digital Business University</p>
+                </div>
+
+                <div class="info-box">
+                    <strong>Department</strong>
+                    <p>Software Engineering</p>
+                </div>
+
+                <div class="info-box">
+                    <strong>Location</strong>
+                    <p>Addis Ababa, Ethiopia</p>
+                </div>
+
+            </div>
+
+            <br>
+
+            <h2 class="section-title">Skills</h2>
+
+            <div class="skills">
+
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+                <span>PHP</span>
+                <span>MySQL</span>
+                <span>UI/UX Design</span>
+
+            </div>
+
+            <br>
+
+            <h2 class="section-title">About Me</h2>
+
+            <div class="card">
+                <p>
+                    I am a passionate software engineering student focused on
+                    building modern web applications, digital platforms,
+                    and real-world business solutions.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+    <p>© 2026 Digital Business Hub | All Rights Reserved</p>
+</footer>
+
+<!-- GLOBAL JS -->
+<script src="js/script.js"></script>
+
+</body>
+
+</html>

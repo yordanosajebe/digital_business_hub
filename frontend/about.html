@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | Digital Business Hub</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+.page-hero{min-height:55vh;background:url('images/background.jpg') center center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 5% 60px;position:relative}
+.page-hero::before{content:'';position:absolute;inset:0;background:rgba(10,15,40,.75)}
+.page-hero-content{position:relative;z-index:1;max-width:700px;margin:0 auto}
+.page-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(37,99,235,.25);border:1px solid rgba(37,99,235,.4);color:#93c5fd;padding:5px 16px;border-radius:99px;font-size:12px;font-weight:700;margin-bottom:22px;letter-spacing:.04em}
+.page-hero h1{font-size:clamp(32px,5vw,56px);font-weight:800;color:#fff;line-height:1.15;margin-bottom:16px}
+.page-hero p{font-size:clamp(15px,2vw,18px);color:rgba(255,255,255,.72);line-height:1.75}
+.pg-section{padding:80px 5%}
+.pg-section.gray{background:#f8fafc}
+.pg-inner{max-width:1200px;margin:0 auto}
+.sec-label{display:inline-flex;align-items:center;gap:6px;background:#eff6ff;color:#2563eb;padding:5px 14px;border-radius:99px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:14px}
+.sec-title{font-size:clamp(26px,4vw,40px);font-weight:800;color:#0f172a;margin-bottom:12px;line-height:1.2}
+.sec-sub{font-size:16px;color:#64748b;max-width:560px;line-height:1.75}
+.text-center{text-align:center}.text-center .sec-sub{margin:0 auto}
+/* Mission/Vision/Values */
+.mvv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
+@media(max-width:768px){.mvv-grid{grid-template-columns:1fr}}
+.mvv-card{background:#fff;border-radius:16px;padding:32px;box-shadow:0 1px 8px rgba(0,0,0,.06);border:1.5px solid #f1f5f9;transition:all .2s}
+.mvv-card:hover{border-color:#bfdbfe;transform:translateY(-3px);box-shadow:0 10px 28px rgba(37,99,235,.08)}
+.mvv-icon{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:18px}
+.mvv-icon.blue{background:#eff6ff}.mvv-icon.green{background:#f0fdf4}.mvv-icon.purple{background:#f5f3ff}
+.mvv-card h3{font-size:18px;font-weight:700;color:#0f172a;margin-bottom:10px}
+.mvv-card p{font-size:14px;color:#64748b;line-height:1.8}
+/* Story */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:52px}
+@media(max-width:768px){.story-grid{grid-template-columns:1fr}}
+.story-text h2{font-size:clamp(24px,3vw,36px);font-weight:800;color:#0f172a;margin-bottom:16px;line-height:1.3}
+.story-text p{font-size:15px;color:#64748b;line-height:1.85;margin-bottom:16px}
+.story-img{background:linear-gradient(135deg,#1e3a8a,#2563eb,#7c3aed);border-radius:20px;height:360px;display:flex;align-items:center;justify-content:center;font-size:80px}
+/* Stats */
+.stats-band{background:linear-gradient(135deg,#0f172a,#1e3a8a);padding:60px 5%}
+.stats-band-inner{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;text-align:center}
+@media(max-width:768px){.stats-band-inner{grid-template-columns:repeat(2,1fr)}}
+.sband-item strong{display:block;font-size:40px;font-weight:800;color:#fff;line-height:1;margin-bottom:8px}
+.sband-item span{font-size:14px;color:rgba(255,255,255,.6)}
+/* Team */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:52px}
+@media(max-width:900px){.team-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.team-grid{grid-template-columns:1fr}}
+.team-card{background:#fff;border-radius:16px;padding:28px 20px;text-align:center;box-shadow:0 1px 8px rgba(0,0,0,.06);border:1.5px solid #f1f5f9;transition:all .2s}
+.team-card:hover{border-color:#bfdbfe;transform:translateY(-3px)}
+.team-av{width:72px;height:72px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:#fff}
+.team-av.a{background:linear-gradient(135deg,#2563eb,#7c3aed)}
+.team-av.b{background:linear-gradient(135deg,#16a34a,#0891b2)}
+.team-av.c{background:linear-gradient(135deg,#dc2626,#9333ea)}
+.team-av.d{background:linear-gradient(135deg,#d97706,#dc2626)}
+.team-card h4{font-size:15px;font-weight:700;color:#0f172a;margin-bottom:4px}
+.team-card .role{font-size:12px;color:#2563eb;font-weight:600;margin-bottom:8px}
+.team-card p{font-size:13px;color:#64748b;line-height:1.6}
+/* CTA */
+.cta-section{background:url('images/background.jpg') center center/cover no-repeat;padding:100px 5%;text-align:center;position:relative}
+.cta-section::before{content:'';position:absolute;inset:0;background:rgba(10,15,40,.80)}
+.cta-inner{position:relative;z-index:1;max-width:700px;margin:0 auto}
+.cta-section h2{font-size:clamp(26px,4vw,44px);font-weight:800;color:#fff;margin-bottom:14px;line-height:1.2}
+.cta-section p{font-size:17px;color:rgba(255,255,255,.7);margin-bottom:36px;line-height:1.75}
+.cta-btns{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.cta-btn-main{padding:14px 36px;background:#fff;color:#1e3a8a;border-radius:11px;font-size:16px;font-weight:800;text-decoration:none;transition:all .2s}
+.cta-btn-main:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.3)}
+.cta-btn-sec{padding:14px 32px;background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.2);border-radius:11px;font-size:16px;font-weight:600;text-decoration:none;transition:all .2s}
+.cta-btn-sec:hover{background:rgba(255,255,255,.2)}
+</style>
+</head>
+<body>
+<div id="header"></div>
+
+<!-- HERO -->
+<section class="page-hero">
+    <div class="page-hero-content">
+        <div class="page-badge">🏢 About Us</div>
+        <h1>About Digital Business Hub</h1>
+        <p>A modern platform connecting talented students with top companies across Ethiopia and beyond.</p>
+    </div>
+</section>
+
+<!-- MISSION / VISION / VALUES -->
+<section class="pg-section">
+    <div class="pg-inner text-center">
+        <div class="sec-label">🎯 Our Purpose</div>
+        <h2 class="sec-title">Mission, Vision & Values</h2>
+        <p class="sec-sub">Everything we do is driven by a single goal — empowering the next generation of professionals.</p>
+        <div class="mvv-grid">
+            <div class="mvv-card">
+                <div class="mvv-icon blue">🎯</div>
+                <h3>Our Mission</h3>
+                <p>To empower students with access to real internships, digital tools, and professional connections that accelerate their careers.</p>
+            </div>
+            <div class="mvv-card">
+                <div class="mvv-icon green">🌍</div>
+                <h3>Our Vision</h3>
+                <p>To become the leading digital ecosystem for student innovation, entrepreneurship, and career development across Africa.</p>
+            </div>
+            <div class="mvv-card">
+                <div class="mvv-icon purple">💎</div>
+                <h3>Our Values</h3>
+                <p>Trust, transparency, and opportunity for all. We verify every company and ensure every student gets a fair chance to succeed.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- STATS BAND -->
+<div class="stats-band">
+    <div class="stats-band-inner">
+        <div class="sband-item"><strong id="ab-students">—</strong><span>Students Registered</span></div>
+        <div class="sband-item"><strong id="ab-companies">—</strong><span>Verified Companies</span></div>
+        <div class="sband-item"><strong id="ab-jobs">—</strong><span>Jobs Posted</span></div>
+        <div class="sband-item"><strong id="ab-apps">—</strong><span>Applications Submitted</span></div>
+    </div>
+</div>
+
+<!-- OUR STORY -->
+<section class="pg-section gray">
+    <div class="pg-inner">
+        <div class="story-grid">
+            <div class="story-text">
+                <div class="sec-label">📖 Our Story</div>
+                <h2>Built to Bridge the Gap Between Education and Industry</h2>
+                <p>Digital Business Hub was founded with a simple observation — talented students in Ethiopia were struggling to find real opportunities, while companies were struggling to find skilled graduates.</p>
+                <p>We built this platform to solve both problems at once. A trusted, verified marketplace where students can showcase their skills and companies can find the talent they need.</p>
+                <p>Today, we serve hundreds of students and dozens of companies, with new opportunities added every week.</p>
+            </div>
+            <div class="story-img">🏢</div>
+        </div>
+    </div>
+</section>
+
+<!-- TEAM -->
+<section class="pg-section">
+    <div class="pg-inner text-center">
+        <div class="sec-label">👥 Our Team</div>
+        <h2 class="sec-title">The People Behind the Platform</h2>
+        <p class="sec-sub">A passionate team dedicated to connecting students with opportunities.</p>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-av a">Y</div>
+                <h4>Yordanos Ajebe</h4>
+                <div class="role">Founder & CEO</div>
+                <p>Visionary leader driving the platform's mission to connect students with real opportunities.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-av b">A</div>
+                <h4>Abebe Tadesse</h4>
+                <div class="role">Lead Developer</div>
+                <p>Full-stack engineer building the technology that powers the platform.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-av c">M</div>
+                <h4>Mekdes Alemu</h4>
+                <div class="role">Company Relations</div>
+                <p>Building partnerships with top companies to bring quality opportunities to students.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-av d">S</div>
+                <h4>Sara Bekele</h4>
+                <div class="role">Student Success</div>
+                <p>Helping students navigate the platform and land their dream internships.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="cta-inner">
+        <h2>Ready to Join Us?</h2>
+        <p>Be part of a growing community of students and companies building the future together.</p>
+        <div class="cta-btns">
+            <a href="register.html" class="cta-btn-main">🚀 Get Started Free</a>
+            <a href="contact.html" class="cta-btn-sec">Contact Us →</a>
+        </div>
+    </div>
+</section>
+
+<div id="footer"></div>
+<script src="js/script.js"></script>
+<script>
+fetch('/digital_business_hub/backend/stats.php')
+    .then(r => r.json())
+    .then(d => {
+        const s = document.getElementById('ab-students');
+        const c = document.getElementById('ab-companies');
+        const j = document.getElementById('ab-jobs');
+        const a = document.getElementById('ab-apps');
+        if(s) s.textContent = d.students  + '+';
+        if(c) c.textContent = d.companies + '+';
+        if(j) j.textContent = d.live_jobs + '+';
+        if(a) a.textContent = d.applications + '+';
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>

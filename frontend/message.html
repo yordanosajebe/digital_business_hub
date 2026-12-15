@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Messages | Digital Business Hub</title>
+
+<!-- GLOBAL CSS -->
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+/* ================= MESSAGE LAYOUT ================= */
+.chat-container{
+    display:grid;
+    grid-template-columns: 300px 1fr;
+    gap:20px;
+    margin-top:30px;
+}
+
+/* CONTACT LIST */
+.chat-list{
+    background:#fff;
+    border-radius:12px;
+    padding:15px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.06);
+    height:70vh;
+    overflow-y:auto;
+}
+
+.chat-user{
+    padding:12px;
+    border-radius:10px;
+    cursor:pointer;
+    margin-bottom:10px;
+    transition:0.3s;
+    border:1px solid #eee;
+}
+
+.chat-user:hover{
+    background:#f4f7fb;
+}
+
+/* CHAT BOX */
+.chat-box{
+    background:#fff;
+    border-radius:12px;
+    padding:15px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.06);
+    display:flex;
+    flex-direction:column;
+    height:70vh;
+}
+
+/* MESSAGES AREA */
+.messages{
+    flex:1;
+    overflow-y:auto;
+    padding:10px;
+}
+
+/* MESSAGE BUBBLES */
+.msg{
+    padding:10px 14px;
+    border-radius:12px;
+    margin-bottom:10px;
+    max-width:70%;
+}
+
+.msg.me{
+    background:#0d47a1;
+    color:white;
+    margin-left:auto;
+}
+
+.msg.them{
+    background:#f1f1f1;
+}
+
+/* INPUT AREA */
+.msg-input{
+    display:flex;
+    gap:10px;
+    margin-top:10px;
+}
+
+.msg-input input{
+    flex:1;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ================= GLOBAL HEADER ================= -->
+<div id="header"></div>
+
+<!-- ================= HERO ================= -->
+<section class="hero" style="min-height:40vh;">
+
+    <div class="hero-content">
+
+        <h1>Messages</h1>
+
+        <p>
+            Communicate with companies, students, and partners in real time.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ================= CHAT SYSTEM ================= -->
+<section>
+
+    <h2 class="section-title">Your Conversations</h2>
+
+    <div class="chat-container">
+
+        <!-- LEFT USERS LIST -->
+        <div class="chat-list">
+
+            <div class="chat-user">
+                <strong>TechNova HR</strong><br>
+                <small>Last message: Interview schedule</small>
+            </div>
+
+            <div class="chat-user">
+                <strong>Digital Spark</strong><br>
+                <small>Last message: Internship update</small>
+            </div>
+
+            <div class="chat-user">
+                <strong>CloudVerse Inc</strong><br>
+                <small>Last message: Document received</small>
+            </div>
+
+            <div class="chat-user">
+                <strong>FutureSoft Africa</strong><br>
+                <small>Last message: Welcome message</small>
+            </div>
+
+        </div>
+
+        <!-- CHAT BOX -->
+        <div class="chat-box">
+
+            <h3>Conversation</h3>
+
+            <div class="messages">
+
+                <div class="msg them">
+                    Hello, we received your internship application.
+                </div>
+
+                <div class="msg me">
+                    Thank you! I am excited for the opportunity.
+                </div>
+
+                <div class="msg them">
+                    We will contact you soon for next steps.
+                </div>
+
+            </div>
+
+            <!-- INPUT -->
+            <div class="msg-input">
+
+                <input type="text" placeholder="Type your message...">
+
+                <button class="btn">Send</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+    <p>© 2026 Digital Business Hub | All Rights Reserved</p>
+</footer>
+
+<!-- GLOBAL JS -->
+<script src="js/script.js"></script>
+
+</body>
+
+</html>

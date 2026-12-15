@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resources | Digital Business Hub</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* ── Override style.css conflicts ── */
+*,*::before,*::after{box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a}
+a{text-decoration:none}
+
+/* Force all buttons to NOT be full-width */
+button{width:auto !important;display:inline-flex !important;font-family:inherit;cursor:pointer}
+
+/* ── NAV PLACEHOLDER ── */
+#header{position:relative;z-index:100}
+
+/* ── HERO ── */
+.hero{min-height:52vh !important;background:url('images/background.jpg') center/cover no-repeat !important;display:flex !important;align-items:center;justify-content:center;text-align:center;padding:100px 5% 60px !important;position:relative}
+.hero::before{content:'';position:absolute;inset:0;background:rgba(10,15,40,.76)}
+.hero-inner{position:relative;z-index:1;max-width:700px;margin:0 auto}
+.badge{display:inline-flex;align-items:center;gap:7px;background:rgba(37,99,235,.25);border:1px solid rgba(37,99,235,.4);color:#93c5fd;padding:5px 16px;border-radius:99px;font-size:12px;font-weight:700;margin-bottom:22px;letter-spacing:.04em}
+.hero h1{font-size:clamp(30px,5vw,52px) !important;font-weight:800;color:#fff !important;line-height:1.15;margin-bottom:14px}
+.hero p{font-size:clamp(14px,2vw,17px) !important;color:rgba(255,255,255,.72) !important;line-height:1.75;margin-bottom:0 !important}
+
+/* ── SEARCH SECTION ── */
+.search-section{background:#fff;padding:32px 5%;border-bottom:1px solid #f1f5f9}
+.search-inner{max-width:1100px;margin:0 auto}
+.search-row{display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.search-row input{flex:1;min-width:200px;padding:12px 18px;border:1.5px solid #e2e8f0 !important;border-radius:10px;font-size:14px;color:#0f172a;outline:none;transition:border-color .15s;font-family:inherit;background:#fff !important;box-shadow:none !important;width:auto}
+.search-row input:focus{border-color:#2563eb !important;box-shadow:0 0 0 3px rgba(37,99,235,.08) !important}
+.search-btn{padding:12px 24px !important;background:#2563eb !important;color:#fff !important;border:none !important;border-radius:10px !important;font-size:14px !important;font-weight:700;transition:opacity .15s;white-space:nowrap;width:auto !important;display:inline-flex !important;align-items:center}
+.search-btn:hover{opacity:.88;transform:none !important}
+
+/* Category tabs — force horizontal row */
+.cat-row{display:flex !important;flex-direction:row !important;flex-wrap:wrap !important;gap:8px;align-items:center}
+.cat-btn{display:inline-flex !important;align-items:center;gap:5px;padding:8px 18px !important;border-radius:99px !important;border:1.5px solid #e2e8f0 !important;background:#fff !important;color:#64748b !important;font-size:13px;font-weight:600;transition:all .15s;white-space:nowrap;width:auto !important;height:auto !important;margin:0 !important}
+.cat-btn:hover{border-color:#2563eb !important;color:#2563eb !important;background:#fff !important;transform:none !important}
+.cat-btn.on{background:#2563eb !important;border-color:#2563eb !important;color:#fff !important}
+
+/* ── MAIN ── */
+.res-main{padding:36px 5%;background:#f8fafc}
+.res-main-inner{max-width:1100px;margin:0 auto}
+.results-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:8px}
+.results-count{font-size:13px;color:#64748b}
+.results-count strong{color:#0f172a}
+
+/* ── RESOURCE GRID ── */
+.res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+
+/* ── RESOURCE CARD ── */
+.res-card{background:#fff;border-radius:14px;padding:24px;box-shadow:0 1px 8px rgba(0,0,0,.07);border:1.5px solid #f1f5f9;transition:all .2s;display:flex;flex-direction:column;gap:12px}
+.res-card:hover{border-color:#bfdbfe;transform:translateY(-3px);box-shadow:0 10px 28px rgba(37,99,235,.1)}
+.res-tag{display:inline-flex !important;align-items:center;gap:5px;padding:4px 12px;border-radius:99px;font-size:11px;font-weight:700;width:fit-content !important}
+.tag-web{background:#eff6ff;color:#2563eb}
+.tag-prog{background:#f0fdf4;color:#16a34a}
+.tag-db{background:#fffbeb;color:#d97706}
+.tag-career{background:#f5f3ff;color:#7c3aed}
+.tag-design{background:#fef2f2;color:#dc2626}
+.tag-biz{background:#f0fdfa;color:#0891b2}
+.res-card h3{font-size:15px !important;font-weight:700;color:#0f172a !important;line-height:1.4;margin:0}
+.res-card p{font-size:13px;color:#64748b;line-height:1.75;flex:1;margin:0}
+.res-card-foot{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid #f1f5f9;margin-top:auto}
+.res-meta{font-size:11px;color:#94a3b8}
+
+/* Open button — force correct size */
+.dl-btn{display:inline-flex !important;align-items:center;gap:5px;padding:8px 16px !important;background:#eff6ff !important;color:#2563eb !important;border-radius:8px !important;font-size:12px !important;font-weight:700;text-decoration:none !important;transition:all .15s;border:1.5px solid #bfdbfe !important;width:auto !important;white-space:nowrap;cursor:pointer}
+.dl-btn:hover{background:#2563eb !important;color:#fff !important;border-color:#2563eb !important;transform:none}
+
+/* ── EMPTY ── */
+#noResults{text-align:center;padding:60px 20px;color:#94a3b8}
+
+/* ── CTA ── */
+.res-cta{background:url('images/background.jpg') center/cover no-repeat;padding:80px 5%;text-align:center;position:relative;margin-top:0}
+.res-cta::before{content:'';position:absolute;inset:0;background:rgba(10,15,40,.80)}
+.res-cta-inner{position:relative;z-index:1;max-width:640px;margin:0 auto}
+.res-cta h2{font-size:clamp(24px,4vw,40px);font-weight:800;color:#fff;margin-bottom:12px;line-height:1.2}
+.res-cta p{font-size:16px;color:rgba(255,255,255,.7);margin-bottom:32px;line-height:1.75}
+.res-cta-btns{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.res-cta-main{padding:13px 32px;background:#fff;color:#1e3a8a;border-radius:10px;font-size:15px;font-weight:800;text-decoration:none;transition:all .2s;display:inline-block}
+.res-cta-main:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.3)}
+.res-cta-sec{padding:13px 28px;background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.2);border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;transition:all .2s;display:inline-block}
+.res-cta-sec:hover{background:rgba(255,255,255,.2)}
+</style>
+</head>
+<body>
+
+<div id="header"></div>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-inner">
+        <div class="badge">📚 Learning Resources</div>
+        <h1>Grow Your Skills, Build Your Future</h1>
+        <p>Free guides, tutorials, and career resources curated for students. Click any resource to access it directly.</p>
+    </div>
+</section>
+
+<!-- SEARCH + FILTER -->
+<div class="search-section">
+    <div class="search-inner">
+        <div class="search-row">
+            <input type="text" id="resSearch" placeholder="Search resources (e.g. HTML, Python, CV Writing...)">
+            <button class="search-btn" onclick="doSearch()">🔍 Search</button>
+        </div>
+        <div class="cat-row">
+            <button class="cat-btn on" onclick="filterCat('all',this)">All</button>
+            <button class="cat-btn" onclick="filterCat('web',this)">🌐 Web Dev</button>
+            <button class="cat-btn" onclick="filterCat('prog',this)">💻 Programming</button>
+            <button class="cat-btn" onclick="filterCat('db',this)">🗄 Database</button>
+            <button class="cat-btn" onclick="filterCat('career',this)">💼 Career</button>
+            <button class="cat-btn" onclick="filterCat('design',this)">🎨 Design</button>
+            <button class="cat-btn" onclick="filterCat('biz',this)">📊 Business</button>
+        </div>
+    </div>
+</div>
+
+<!-- RESOURCES -->
+<div class="res-main">
+    <div class="res-main-inner">
+        <div class="results-bar">
+            <span class="results-count">Showing <strong id="resCount">12</strong> resources</span>
+        </div>
+        <div class="res-grid" id="resGrid">
+
+            <div class="res-card" data-cat="web">
+                <span class="res-tag tag-web">🌐 Web Development</span>
+                <h3>HTML & CSS Fundamentals</h3>
+                <p>Master the foundation of modern web design. Learn semantic HTML, CSS layouts, flexbox, and grid systems from scratch.</p>
+                <div class="res-card-foot">
+                    <span class="res-meta">📄 Free · W3Schools</span>
+                    <a href="https://www.w3schools.com/html/" target="_blank" class="dl-btn">📖 Open →</a>
+                </div>
+            </div>
+
+            <div class="res-card" data-cat="web">
+                <span class="res-tag tag-web">🌐 Web Development</span>
+                <h3>CSS Flexbox & Grid Guide</h3>
+                <p>Build responsive layouts with CSS Flexbox and Grid. Interactive examples and visual explanations.</p>
+                <div class="res-card-foot">
+                    <span class="res-meta">📄 Free · CSS-Tricks</span>
+                    <a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/" target="_blank" class="dl-btn">📖 Open →</a>
+                </div>
+            </div>
+
+            <div class="res-card" data-cat="prog">
+                <span class="res-tag tag-prog">💻 Programming</span>
+                <h3>JavaScript Full Course</h3>
+                <p>From variables to async/await — a complete JavaScript guide for beginners and intermediate developers.</p>
+                <div class="res-card-foot">
+                    <span class="res-meta">🎥 Free · freeCodeCamp</span>
+                    <a href="https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures/" target="_blank" class="dl-btn">📖 Open →</a>
+                </div>
+            </div>
+
+            <div class="res-card" data-cat="prog">
+                <span class="res-tag tag-prog">💻 Programming</span>
+                <h3>PHP for Beginners</h3>
+                <p>Learn server-side programming with PHP. Variables, functions, forms, sessions, and database integration.</p>
+                <div class="res-card-foot">
+                    <span class="res-meta">📄 Free · PHP.net</span>
+                    <a href="https://www.php.net/manual/en/getting-started.php" target="_blank" class="dl-btn">📖 Open →</a>
+                </div>
+            </div>
+
+            <div class="res-card" data-cat="prog">
+                <span class="res-tag tag-prog">💻 Programming</span>
+                <h3>Python for Beginners</h3>
+                <p>Learn Python from scratch. Variables, loops, functions, file handling, and object-oriented programming.</p>
+                <div class="res-card-foot">
+                    <span class="res-meta">📄 Free · Python.org</span>
+                    <a href="https://docs.python.org/3/tutorial/" target="_blank" class="dl-btn">📖 Open →</a>
+                </div>
+            </div>
+
+            <div class="res-card" data-cat="db">
+                <span class="res-tag tag-db">🗄 Database</span>
+                <h3>MySQL Complete Tutorial</h3>
+                <p>Learn database design, SQL queries, joins, indexes, and relational database structures from scratch.</p>
+                <div class="res-card-foot">
+                    <span class="res-meta">📄 Free · W3Schools</span>
+                    <a href="https://www.w3schools.com/mysql/" target="_blank" class="dl-btn">📖 Open →</a>
+                </div>
+            </div>
+
+            <div class="res-card" data-cat="career">
+                <span class="res-tag tag-career">💼 Career</span>
+                <h3>Professional CV Writing Guide</h3>
+                <p>Step-by-step guide to writing a CV that gets noticed. Templates, tips, and real examples for students.</p>
+                <div class="res-card-foot">
+                    <span class="res-meta">📄 Free · Canva</span>
+                    <a href="https://www.canva.com/learn/how-to-write-a-resume/" target="_blank" class="dl-btn">📖 Open →</a>
+                </div>
+            </div>
+
+            <div class="res-card" data-cat="career">
+                <span class="res-tag tag-career">💼 Career</span>
+                <h3>Interview Preparation Guide</h3>
+                <p>Common interview questions, how to answer them, body language tips, and follow-up strategies.</p>
+                <div class="res-card-foot">
+                    <span class="res-meta">📄 Free · Indeed</span>
+                    <a href="https://www.indeed.com/career-advice/interviewing/how-to-prepare-for-an-interview" target="_blank" class="dl-btn">📖 Open →</a>
+                </div>
+            </div>
+
+            <div class="res-card" data-cat="career">
+                <span class="res-tag tag-career">💼 Career</span>
+                <h3>LinkedIn Profile Optimization</h3>
+                <p>Build a LinkedIn profile that attracts recruiters. Profile photo, headline, summary, and skills tips.</p>
+                <div class="res-card-foot">
+                    <span class="res-meta">📄 Free · LinkedIn</span>
+                    <a href="https://www.linkedin.com/help/linkedin/answer/a554351" target="_blank" class="dl-btn">📖 Open →</a>
+                </div>
+            </div>
+
+            <div class="res-card" data-cat="design">
+                <span class="res-tag tag-design">🎨 Design</span>
+                <h3>UI/UX Design Fundamentals</h3>
+                <p>Learn how to design user-friendly, accessible, and modern interfaces. Color theory, typography, and wireframing.</p>
+                <div class="res-card-foot">
+                    <span class="res-meta">🎥 Free · Google</span>
+                    <a href="https://www.coursera.org/professional-certificates/google-ux-design" target="_blank" class="dl-btn">📖 Open →</a>
+                </div>
+            </div>
+
+            <div class="res-card" data-cat="biz">
+                <span class="res-tag tag-biz">📊 Business</span>
+                <h3>Digital Marketing Fundamentals</h3>
+                <p>SEO, social media marketing, email campaigns, and analytics — everything you need to market online.</p>
+                <div class="res-card-foot">
+                    <span class="res-meta">🎥 Free · Google</span>
+                    <a href="https://learndigital.withgoogle.com/digitalgarage/course/digital-marketing" target="_blank" class="dl-btn">📖 Open →</a>
+                </div>
+            </div>
+
+            <div class="res-card" data-cat="biz">
+                <span class="res-tag tag-biz">📊 Business</span>
+                <h3>Entrepreneurship & Startups</h3>
+                <p>Understand startup creation, business models, lean methodology, and how to launch your own venture.</p>
+                <div class="res-card-foot">
+                    <span class="res-meta">🎥 Free · Coursera</span>
+                    <a href="https://www.coursera.org/learn/wharton-entrepreneurship" target="_blank" class="dl-btn">📖 Open →</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="noResults" style="display:none;text-align:center;padding:60px 20px;color:#94a3b8">
+            <div style="font-size:56px;margin-bottom:12px">🔍</div>
+            <p style="font-size:14px">No resources found. Try a different search term.</p>
+        </div>
+    </div><!-- /res-main-inner -->
+</div><!-- /res-main -->
+
+<!-- CTA -->
+<div class="res-cta">
+    <div class="res-cta-inner">
+        <h2>Ready to Apply Your Skills?</h2>
+        <p>Browse real internships and jobs from verified companies on our platform.</p>
+        <div class="res-cta-btns">
+            <a href="register.html" class="res-cta-main">🚀 Create Free Account</a>
+            <a href="internships.html" class="res-cta-sec">Browse Internships →</a>
+        </div>
+    </div>
+</div>
+
+<div id="footer"></div>
+
+<script src="js/script.js"></script>
+<script>
+let activeCat = 'all';
+
+function filterCat(cat, btn) {
+    activeCat = cat;
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    applyFilters();
+}
+
+function doSearch() { applyFilters(); }
+
+function applyFilters() {
+    const q     = document.getElementById('resSearch').value.toLowerCase().trim();
+    const cards = document.querySelectorAll('.res-card');
+    let visible = 0;
+
+    cards.forEach(c => {
+        const catMatch  = activeCat === 'all' || c.dataset.cat === activeCat;
+        const textMatch = !q || c.innerText.toLowerCase().includes(q);
+        const show      = catMatch && textMatch;
+        c.style.display = show ? '' : 'none';
+        if (show) visible++;
+    });
+
+    document.getElementById('resCount').textContent   = visible;
+    document.getElementById('noResults').style.display = visible === 0 ? '' : 'none';
+}
+
+document.getElementById('resSearch').addEventListener('keyup', applyFilters);
+</script>
+</body>
+</html>

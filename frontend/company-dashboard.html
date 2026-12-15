@@ -1,0 +1,147 @@
+<?php
+session_start();
+
+if(!isset($_SESSION['user_id']) || $_SESSION['role'] != 'company'){
+    header("Location: login.php");
+    exit();
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Company Dashboard | Digital Business Hub</title>
+
+<link rel="stylesheet" href="css/style.css">
+<script defer src="js/script.js"></script>
+
+</head>
+
+<body>
+
+<!-- GLOBAL HEADER -->
+<div id="header"></div>
+
+<!-- DASHBOARD WRAPPER -->
+<section class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar">
+
+        <div class="profile-card">
+
+            <div class="avatar"></div>
+
+            <h3 id="companyName">Company Name</h3>
+            <p id="companyMeta">Verified Employer</p>
+
+        </div>
+
+        <nav class="dashboard-menu">
+
+            <a href="#">🏠 Overview</a>
+            <a href="#">➕ Post Job</a>
+            <a href="#">👥 Applicants</a>
+            <a href="#">🔍 Find Talent</a>
+            <a href="#">💼 My Jobs</a>
+            <a href="#">⚙ Settings</a>
+
+        </nav>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- HEADER -->
+        <div class="dashboard-header">
+
+            <h1>Company Dashboard</h1>
+            <p>Manage jobs, applicants, and talent efficiently</p>
+
+        </div>
+
+        <!-- STATS -->
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <h2>8</h2>
+                <p>Active Jobs</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>45</h2>
+                <p>Applicants</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>12</h2>
+                <p>Shortlisted</p>
+            </div>
+
+        </div>
+
+        <!-- POST JOB -->
+        <div class="section-box">
+
+            <h2>Post New Job</h2>
+
+            <form action="backend/post_job.php" method="POST">
+
+                <input type="text" name="job_title" placeholder="Job Title" required>
+
+                <input type="text" name="location" placeholder="Location" required>
+
+                <textarea name="description" placeholder="Job Description"></textarea>
+
+                <button type="submit">Post Job</button>
+
+            </form>
+
+        </div>
+
+        <!-- RECENT JOBS -->
+        <div class="section-box">
+
+            <h2>My Job Posts</h2>
+
+            <div class="application-card">
+                <h3>Software Engineer Intern</h3>
+                <p>Status: Active</p>
+            </div>
+
+            <div class="application-card">
+                <h3>Marketing Assistant</h3>
+                <p>Status: Active</p>
+            </div>
+
+        </div>
+
+        <!-- APPLICANTS -->
+        <div class="section-box">
+
+            <h2>Recent Applicants</h2>
+
+            <div class="application-card">
+               <h3 id="companyName">Loading...</h3>
+                <p>Applied for Software Intern</p>
+                <button>View CV</button>
+            </div>
+
+            <div class="application-card">
+                <h3>Abel K.</h3>
+                <p>Applied for Marketing Role</p>
+                <button>View CV</button>
+            </div>
+
+        </div>
+
+    </main>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register | Digital Business Hub</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f1f5f9;min-height:100vh}
+
+/* Page wrapper — below the header */
+.register-page{display:flex;align-items:center;justify-content:center;padding:40px 20px;min-height:calc(100vh - 110px)}
+
+.card{display:grid;grid-template-columns:400px 1fr;max-width:1020px;width:100%;border-radius:24px;overflow:hidden;box-shadow:0 25px 70px rgba(0,0,0,.16)}
+@media(max-width:800px){.card{grid-template-columns:1fr}.left{display:none}}
+
+/* ── LEFT ── */
+.left{background:linear-gradient(160deg,#1e3a8a 0%,#2563eb 55%,#7c3aed 100%);padding:52px 40px;display:flex;flex-direction:column;justify-content:center;color:#fff}
+.brand{font-size:18px;font-weight:800;margin-bottom:52px;opacity:.95}
+.left h2{font-size:30px;font-weight:800;line-height:1.3;margin-bottom:14px}
+.left p{font-size:14px;color:rgba(255,255,255,.72);line-height:1.85;margin-bottom:44px}
+.feats{display:flex;flex-direction:column;gap:18px}
+.feat{display:flex;align-items:center;gap:14px;font-size:13px;color:rgba(255,255,255,.88)}
+.fic{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.left-footer{margin-top:auto;padding-top:40px;font-size:12px;color:rgba(255,255,255,.4)}
+
+/* ── RIGHT ── */
+.right{background:#fff;padding:36px 40px;overflow-y:auto;max-height:100vh}
+.right h2{font-size:22px;font-weight:800;color:#0f172a;margin-bottom:4px}
+.right .sub{font-size:13px;color:#64748b;margin-bottom:24px}
+
+/* ── ROLE TABS ── */
+.role-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:26px}
+.rtab{border:2px solid #e2e8f0;border-radius:13px;padding:16px 12px;cursor:pointer;text-align:center;transition:all .15s;background:#fff;font-family:inherit;width:100%}
+.rtab:hover{border-color:#93c5fd;background:#f8fbff}
+.rtab.on{border-color:#2563eb;background:#eff6ff;box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.rtab .tico{font-size:26px;margin-bottom:7px;display:block}
+.rtab .tnm{font-size:13px;font-weight:700;color:#0f172a;display:block}
+.rtab .tds{font-size:11px;color:#64748b;margin-top:2px;display:block}
+
+/* ── ERROR ── */
+.err{background:#fee2e2;border:1px solid #fca5a5;color:#991b1b;padding:12px 16px;border-radius:9px;font-size:13px;margin-bottom:16px;display:none;align-items:center;gap:8px}
+
+/* ── PANELS ── */
+.panel{display:none}
+.panel.show{display:block}
+
+/* ── FORM ── */
+.sec{font-size:10px;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:.1em;margin:18px 0 12px;padding-bottom:8px;border-bottom:1px solid #f1f5f9}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.fg label{font-size:11px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:.04em}
+.fg input,.fg select,.fg textarea{
+    padding:11px 14px;border:1.5px solid #e2e8f0;border-radius:9px;
+    font-size:14px;color:#0f172a;outline:none;background:#fafafa;
+    font-family:inherit;transition:border-color .15s,box-shadow .15s;width:100%
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:#2563eb;background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.08)}
+.fg textarea{resize:vertical;min-height:82px}
+.pw-box{position:relative}
+.pw-box input{padding-right:44px}
+.pw-eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:15px;color:#94a3b8;line-height:1;padding:2px}
+
+/* ── Password strength ── */
+.pw-strength{display:flex;gap:4px;margin-top:6px}
+.pw-bar{height:3px;flex:1;border-radius:99px;background:#e2e8f0;transition:background .3s}
+.pw-bar.weak{background:#ef4444}
+.pw-bar.fair{background:#f59e0b}
+.pw-bar.good{background:#3b82f6}
+.pw-bar.strong{background:#16a34a}
+.pw-hint{font-size:11px;color:#94a3b8;margin-top:4px}
+
+/* ── Terms note ── */
+.terms-note{font-size:11px;color:#94a3b8;text-align:center;margin-top:10px;line-height:1.6}
+.terms-note a{color:#64748b;text-decoration:underline}width:100%;padding:13px;margin-top:8px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;transition:opacity .15s,transform .12s;letter-spacing:.01em;display:flex;align-items:center;justify-content:center;gap:8px}
+.sub-btn:hover{opacity:.9;transform:translateY(-1px)}
+.sub-btn:active{transform:translateY(0)}
+
+.signin-link{text-align:center;margin-top:18px;font-size:13px;color:#64748b}
+.signin-link a{color:#2563eb;font-weight:600;text-decoration:none}
+.signin-link a:hover{text-decoration:underline}
+
+/* ── Field validation states ── */
+.fg input.valid,.fg select.valid,.fg textarea.valid{border-color:#16a34a !important;background:#f0fdf4 !important}
+.fg input.invalid,.fg select.invalid,.fg textarea.invalid{border-color:#dc2626 !important;background:#fef2f2 !important}
+.field-msg{font-size:11px;margin-top:4px;display:none;align-items:center;gap:4px;font-weight:600}
+.field-msg.show{display:flex}
+.field-msg.err{color:#dc2626}
+.field-msg.ok{color:#16a34a}
+</style>
+</head>
+<body>
+
+<div id="header"></div>
+
+<div class="register-page">
+<div class="card">
+
+    <!-- ── LEFT ── -->
+    <div class="left">
+        <div class="brand">🏢 Digital Business Hub</div>
+        <h2>Build Your Future With Us</h2>
+        <p>Whether you're a student seeking opportunities or a company looking for top talent — you're in the right place.</p>
+        <div class="feats">
+            <div class="feat"><div class="fic">🎓</div>Students discover internships & jobs</div>
+            <div class="feat"><div class="fic">🏢</div>Companies post jobs & hire talent</div>
+            <div class="feat"><div class="fic">📄</div>Upload CV and get discovered</div>
+            <div class="feat"><div class="fic">🔒</div>Secure and trusted platform</div>
+        </div>
+        <div class="left-footer">© 2026 Digital Business Hub. All rights reserved.</div>
+    </div>
+
+    <!-- ── RIGHT ── -->
+    <div class="right">
+        <h2>Create Account</h2>
+        <p class="sub">Choose your account type to get started</p>
+
+        <div id="errBox" class="err"></div>
+
+        <!-- Role tabs -->
+        <div class="role-tabs">
+            <button type="button" class="rtab on" id="btnS" onclick="switchRole('student')">
+                <span class="tico">🎓</span>
+                <span class="tnm">Student</span>
+                <span class="tds">Find jobs & internships</span>
+            </button>
+            <button type="button" class="rtab" id="btnC" onclick="switchRole('company')">
+                <span class="tico">🏢</span>
+                <span class="tnm">Company</span>
+                <span class="tds">Post jobs & hire talent</span>
+            </button>
+        </div>
+
+        <!-- ══ STUDENT FORM ══ -->
+        <div id="panelS" class="panel show">
+            <form action="../backend/register.php" method="POST">
+                <input type="hidden" name="role" value="student">
+
+                <div class="sec">Personal Information</div>
+                <div class="g3">
+                    <div class="fg">
+                        <label>First Name *</label>
+                        <input type="text" name="first_name" id="s_first" placeholder="First" required oninput="validate(this,'s_first','s_first_msg','Please enter your first name','')">
+                        <div class="field-msg" id="s_first_msg"></div>
+                    </div>
+                    <div class="fg">
+                        <label>Middle Name</label>
+                        <input type="text" name="middle_name" placeholder="Middle">
+                    </div>
+                    <div class="fg">
+                        <label>Last Name *</label>
+                        <input type="text" name="last_name" id="s_last" placeholder="Last" required oninput="validate(this,'s_last','s_last_msg','Please enter your last name','')">
+                        <div class="field-msg" id="s_last_msg"></div>
+                    </div>
+                </div>
+
+                <div class="sec">Account Details</div>
+                <div class="g2">
+                    <div class="fg">
+                        <label>Username *</label>
+                        <input type="text" name="username" id="s_user" placeholder="Choose username" required oninput="validateUsername(this,'s_user','s_user_msg')">
+                        <div class="field-msg" id="s_user_msg"></div>
+                    </div>
+                    <div class="fg">
+                        <label>University</label>
+                        <input type="text" name="university" placeholder="Your university">
+                    </div>
+                </div>
+                <div class="fg">
+                    <label>Email Address *</label>
+                    <input type="email" name="email" id="s_email" placeholder="your@email.com" required oninput="validateEmail(this,'s_email','s_email_msg')">
+                    <div class="field-msg" id="s_email_msg"></div>
+                </div>
+                <div class="fg">
+                    <label>Password *</label>
+                    <div class="pw-box">
+                        <input type="password" name="password" id="sPw" placeholder="Min 6 characters" required oninput="checkStrength(this,'sStr','sHint');validatePassword(this,'sPw','s_pw_msg')">
+                        <button type="button" class="pw-eye" onclick="togglePw('sPw',this)">👁</button>
+                    </div>
+                    <div class="pw-strength" id="sStr"><div class="pw-bar"></div><div class="pw-bar"></div><div class="pw-bar"></div><div class="pw-bar"></div></div>
+                    <div class="pw-hint" id="sHint"></div>
+                    <div class="field-msg" id="s_pw_msg"></div>
+                </div>
+
+                <button type="submit" class="sub-btn">🎓 Create Student Account →</button>
+                <button type="button" onclick="clearForm('panelS')" style="width:100%;padding:11px;margin-top:8px;background:#f1f5f9;color:#64748b;border:1.5px solid #e2e8f0;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:6px" onmouseover="this.style.background='#fee2e2';this.style.color='#dc2626';this.style.borderColor='#fca5a5'" onmouseout="this.style.background='#f1f5f9';this.style.color='#64748b';this.style.borderColor='#e2e8f0'">🗑 Clear All Fields</button>
+                <div class="terms-note">By creating an account you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</div>
+            </form>
+        </div>
+
+        <!-- ══ COMPANY FORM ══ -->
+        <div id="panelC" class="panel">
+            <form action="../backend/register.php" method="POST">
+                <input type="hidden" name="role" value="company">
+
+                <div class="sec">Company Information</div>
+                <div class="fg">
+                    <label>Company Name *</label>
+                    <input type="text" name="company_name" id="c_coname" placeholder="e.g. TechNova Solutions" required oninput="validate(this,'c_coname','c_coname_msg','Company name is required','')">
+                    <div class="field-msg" id="c_coname_msg"></div>
+                </div>
+                <div class="g2">
+                    <div class="fg">
+                        <label>Industry *</label>
+                        <select name="industry" id="c_industry" required onchange="validateSelect(this,'c_industry','c_industry_msg','Please select your industry')">
+                            <option value="">Select industry</option>
+                            <option>Technology</option>
+                            <option>Finance & Banking</option>
+                            <option>Healthcare</option>
+                            <option>Education</option>
+                            <option>Manufacturing</option>
+                            <option>Retail & E-commerce</option>
+                            <option>Media & Marketing</option>
+                            <option>Construction</option>
+                            <option>Logistics & Transport</option>
+                            <option>Other</option>
+                        </select>
+                        <div class="field-msg" id="c_industry_msg"></div>
+                    </div>
+                    <div class="fg"><label>Location</label><input type="text" name="location" placeholder="e.g. Addis Ababa"></div>
+                </div>
+                <div class="fg">
+                    <label>Website</label>
+                    <input type="url" name="website" id="c_website" placeholder="https://yourcompany.com" oninput="validateUrl(this,'c_website','c_website_msg')">
+                    <div class="field-msg" id="c_website_msg"></div>
+                </div>
+                <div class="fg"><label>Company Description</label><textarea name="description" placeholder="Brief description of your company and what kind of talent you're looking for..."></textarea></div>
+
+                <div class="sec">Company Representative</div>
+                <div class="g2">
+                    <div class="fg">
+                        <label>First Name *</label>
+                        <input type="text" name="first_name" id="c_first" placeholder="First name" required oninput="validate(this,'c_first','c_first_msg','Please enter your first name','')">
+                        <div class="field-msg" id="c_first_msg"></div>
+                    </div>
+                    <div class="fg">
+                        <label>Last Name *</label>
+                        <input type="text" name="last_name" id="c_last" placeholder="Last name" required oninput="validate(this,'c_last','c_last_msg','Please enter your last name','')">
+                        <div class="field-msg" id="c_last_msg"></div>
+                    </div>
+                </div>
+                <div class="fg">
+                    <label>Username *</label>
+                    <input type="text" name="username" id="c_user" placeholder="Choose a username" required oninput="validateUsername(this,'c_user','c_user_msg')">
+                    <div class="field-msg" id="c_user_msg"></div>
+                </div>
+                <div class="fg">
+                    <label>Work Email *</label>
+                    <input type="email" name="email" id="c_email" placeholder="admin@yourcompany.com" required oninput="validateEmail(this,'c_email','c_email_msg')">
+                    <div class="field-msg" id="c_email_msg"></div>
+                </div>
+                <div class="fg">
+                    <label>Password *</label>
+                    <div class="pw-box">
+                        <input type="password" name="password" id="cPw" placeholder="Min 6 characters" required oninput="checkStrength(this,'cStr','cHint');validatePassword(this,'cPw','c_pw_msg')">
+                        <button type="button" class="pw-eye" onclick="togglePw('cPw',this)">👁</button>
+                    </div>
+                    <div class="pw-strength" id="cStr"><div class="pw-bar"></div><div class="pw-bar"></div><div class="pw-bar"></div><div class="pw-bar"></div></div>
+                    <div class="pw-hint" id="cHint"></div>
+                    <div class="field-msg" id="c_pw_msg"></div>
+                </div>
+
+                <button type="submit" class="sub-btn">🏢 Create Company Account →</button>
+                <button type="button" onclick="clearForm('panelC')" style="width:100%;padding:11px;margin-top:8px;background:#f1f5f9;color:#64748b;border:1.5px solid #e2e8f0;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:6px" onmouseover="this.style.background='#fee2e2';this.style.color='#dc2626';this.style.borderColor='#fca5a5'" onmouseout="this.style.background='#f1f5f9';this.style.color='#64748b';this.style.borderColor='#e2e8f0'">🗑 Clear All Fields</button>
+                <div class="terms-note">By creating an account you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</div>
+            </form>
+        </div>
+
+        <div class="signin-link">Already have an account? <a href="login.html">Sign In</a></div>
+    </div>
+</div>
+
+<script>
+function switchRole(r) {
+    document.getElementById('btnS').classList.toggle('on', r==='student');
+    document.getElementById('btnC').classList.toggle('on', r==='company');
+    document.getElementById('panelS').classList.toggle('show', r==='student');
+    document.getElementById('panelC').classList.toggle('show', r==='company');
+}
+
+function togglePw(id, btn) {
+    const i = document.getElementById(id);
+    i.type = i.type === 'password' ? 'text' : 'password';
+    btn.textContent = i.type === 'password' ? '👁' : '🙈';
+}
+
+function checkStrength(input, barId, hintId) {
+    const v = input.value;
+    const bars = document.querySelectorAll('#' + barId + ' .pw-bar');
+    const hint = document.getElementById(hintId);
+    bars.forEach(b => { b.className = 'pw-bar'; });
+    if (!v) { hint.textContent = ''; return; }
+    let score = 0;
+    if (v.length >= 6)  score++;
+    if (v.length >= 10) score++;
+    if (/[A-Z]/.test(v) && /[0-9]/.test(v)) score++;
+    if (/[^A-Za-z0-9]/.test(v)) score++;
+    const levels = ['weak','fair','good','strong'];
+    const labels = ['Weak','Fair','Good','Strong 💪'];
+    for (let i = 0; i < score; i++) bars[i].classList.add(levels[score-1]);
+    hint.textContent = labels[score-1] || '';
+    hint.style.color = ['#ef4444','#f59e0b','#3b82f6','#16a34a'][score-1] || '#94a3b8';
+}
+
+/* ══ VALIDATION HELPERS ══ */
+function showMsg(msgId, text, type) {
+    const el = document.getElementById(msgId);
+    if (!el) return;
+    el.textContent = (type === 'err' ? '● ' : '✓ ') + text;
+    el.className = 'field-msg show ' + type;
+}
+function hideMsg(msgId) {
+    const el = document.getElementById(msgId);
+    if (el) el.className = 'field-msg';
+}
+function setValid(input) {
+    input.classList.remove('invalid');
+    input.classList.add('valid');
+}
+function setInvalid(input) {
+    input.classList.remove('valid');
+    input.classList.add('invalid');
+}
+
+function validate(input, inputId, msgId, errText, okText) {
+    if (!input.value.trim()) {
+        setInvalid(input);
+        showMsg(msgId, errText, 'err');
+    } else {
+        setValid(input);
+        if (okText) showMsg(msgId, okText, 'ok');
+        else hideMsg(msgId);
+    }
+}
+
+function validateEmail(input, inputId, msgId) {
+    const v = input.value.trim();
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!v) {
+        setInvalid(input); showMsg(msgId, 'Email address is required', 'err');
+    } else if (!re.test(v)) {
+        setInvalid(input); showMsg(msgId, 'Enter a valid email (e.g. name@gmail.com)', 'err');
+    } else {
+        setValid(input); showMsg(msgId, 'Valid email address', 'ok');
+    }
+}
+
+function validateUsername(input, inputId, msgId) {
+    const v = input.value.trim();
+    if (!v) {
+        setInvalid(input); showMsg(msgId, 'Username is required', 'err');
+    } else if (v.length < 3) {
+        setInvalid(input); showMsg(msgId, 'Username must be at least 3 characters', 'err');
+    } else if (/\s/.test(v)) {
+        setInvalid(input); showMsg(msgId, 'Username cannot contain spaces', 'err');
+    } else {
+        setValid(input); showMsg(msgId, 'Username looks good', 'ok');
+    }
+}
+
+function validatePassword(input, inputId, msgId) {
+    const v = input.value;
+    if (!v) {
+        setInvalid(input); showMsg(msgId, 'Password is required', 'err');
+    } else if (v.length < 6) {
+        setInvalid(input); showMsg(msgId, 'Password must be at least 6 characters', 'err');
+    } else if (v.length < 8) {
+        setValid(input); showMsg(msgId, 'Good — consider making it longer', 'ok');
+    } else {
+        setValid(input); showMsg(msgId, 'Strong password', 'ok');
+    }
+}
+
+function validateSelect(input, inputId, msgId, errText) {
+    if (!input.value) {
+        setInvalid(input); showMsg(msgId, errText, 'err');
+    } else {
+        setValid(input); hideMsg(msgId);
+    }
+}
+
+function validateUrl(input, inputId, msgId) {
+    const v = input.value.trim();
+    if (!v) { input.classList.remove('valid','invalid'); hideMsg(msgId); return; }
+    try {
+        new URL(v.startsWith('http') ? v : 'https://' + v);
+        setValid(input); showMsg(msgId, 'Valid website URL', 'ok');
+    } catch {
+        setInvalid(input); showMsg(msgId, 'Enter a valid URL (e.g. https://yoursite.com)', 'err');
+    }
+}
+
+function clearForm(panelId) {
+    const panel = document.getElementById(panelId);
+    // Reset all inputs, selects, textareas
+    panel.querySelectorAll('input:not([type="hidden"])').forEach(i => {
+        i.value = '';
+        i.type === 'password' && (i.type = 'password');
+    });
+    panel.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+    panel.querySelectorAll('textarea').forEach(t => t.value = '');
+    // Reset password strength bars
+    panel.querySelectorAll('.pw-bar').forEach(b => b.className = 'pw-bar');
+    panel.querySelectorAll('.pw-hint').forEach(h => { h.textContent = ''; });
+    // Reset validation states
+    panel.querySelectorAll('input,select,textarea').forEach(el => {
+        el.classList.remove('valid','invalid');
+    });
+    panel.querySelectorAll('.field-msg').forEach(m => m.className = 'field-msg');
+    // Hide error box
+    const err = document.getElementById('errBox');
+    if (err) { err.style.display = 'none'; err.textContent = ''; }
+    // Focus first input
+    const first = panel.querySelector('input:not([type="hidden"])');
+    if (first) first.focus();
+}
+
+// Show error
+const p = new URLSearchParams(window.location.search);
+if (p.get('error')) {
+    const b = document.getElementById('errBox');
+    b.style.display = 'flex';
+    b.textContent = '⚠️ ' + decodeURIComponent(p.get('error'));
+}
+if (p.get('type') === 'company') switchRole('company');
+
+/* ── Hide Login/Signup from topbar on this page ── */
+function hideTopbarAuthLinks() {
+    const topRight = document.querySelector('.top-right');
+    if (topRight) topRight.style.display = 'none';
+}
+/* Try immediately and also after header loads */
+hideTopbarAuthLinks();
+document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(hideTopbarAuthLinks, 300);
+});
+</script>
+</div><!-- /register-page -->
+<script src="js/script.js"></script>
+</body>
+</html>

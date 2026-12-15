@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internships | Digital Business Hub</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+.page-hero{min-height:55vh;background:url('images/background.jpg') center center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 5% 60px;position:relative}
+.page-hero::before{content:'';position:absolute;inset:0;background:rgba(10,15,40,.75)}
+.page-hero-content{position:relative;z-index:1;max-width:700px;margin:0 auto}
+.page-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(37,99,235,.25);border:1px solid rgba(37,99,235,.4);color:#93c5fd;padding:5px 16px;border-radius:99px;font-size:12px;font-weight:700;margin-bottom:22px;letter-spacing:.04em}
+.page-hero h1{font-size:clamp(32px,5vw,56px);font-weight:800;color:#fff;line-height:1.15;margin-bottom:16px}
+.page-hero p{font-size:clamp(15px,2vw,18px);color:rgba(255,255,255,.72);line-height:1.75;margin-bottom:32px}
+.hero-search{display:flex;gap:10px;max-width:560px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.hero-search input{flex:1;min-width:200px;padding:13px 18px;border:none;border-radius:10px;font-size:15px;color:#0f172a;outline:none;font-family:inherit}
+.hero-search button{padding:13px 24px;background:#2563eb;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;transition:opacity .15s}
+.hero-search button:hover{opacity:.88}
+.pg-section{padding:80px 5%}
+.pg-section.gray{background:#f8fafc}
+.pg-inner{max-width:1200px;margin:0 auto}
+.sec-label{display:inline-flex;align-items:center;gap:6px;background:#eff6ff;color:#2563eb;padding:5px 14px;border-radius:99px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:14px}
+.sec-title{font-size:clamp(26px,4vw,40px);font-weight:800;color:#0f172a;margin-bottom:12px;line-height:1.2}
+.sec-sub{font-size:16px;color:#64748b;max-width:560px;line-height:1.75}
+/* Filter bar */
+.filter-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px;flex-wrap:wrap}
+.filter-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.ftab{padding:8px 20px;border-radius:99px;border:1.5px solid #e2e8f0;background:#fff;color:#64748b;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+.ftab:hover,.ftab.active{background:#2563eb;border-color:#2563eb;color:#fff}
+.results-count{font-size:13px;color:#64748b;font-weight:500}
+.results-count strong{color:#0f172a}
+/* Internship cards */
+.intern-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px}
+.icard{background:#fff;border-radius:16px;padding:26px;box-shadow:0 1px 8px rgba(0,0,0,.07);border:1.5px solid #f1f5f9;transition:all .2s;display:flex;flex-direction:column;gap:16px}
+.icard:hover{border-color:#bfdbfe;transform:translateY(-3px);box-shadow:0 10px 28px rgba(37,99,235,.1)}
+.icard-top{display:flex;align-items:flex-start;gap:14px}
+.co-logo{width:50px;height:50px;border-radius:12px;background:linear-gradient(135deg,#eff6ff,#dbeafe);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;border:1px solid #e0e7ff}
+.icard-info h3{font-size:15px;font-weight:700;color:#0f172a;margin-bottom:4px;line-height:1.3}
+.icard-info .co-name{font-size:13px;color:#64748b;font-weight:500}
+.icard-chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:3px 10px;border-radius:6px}
+.chip.loc{background:#f8fafc;color:#64748b;border:1px solid #e2e8f0}
+.chip.type{background:#eff6ff;color:#2563eb}
+.chip.salary{background:#f0fdf4;color:#16a34a}
+.chip.deadline{background:#fffbeb;color:#d97706}
+.chip.remote{background:#f5f3ff;color:#7c3aed}
+.icard-desc{font-size:13px;color:#64748b;line-height:1.75;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.icard-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:14px;border-top:1px solid #f1f5f9}
+.posted-date{font-size:11px;color:#94a3b8}
+.apply-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 20px;background:#2563eb;color:#fff;border-radius:9px;font-size:13px;font-weight:700;text-decoration:none;transition:all .15s}
+.apply-btn:hover{background:#1d4ed8;transform:translateY(-1px)}
+.empty-state{text-align:center;padding:72px 24px;background:#fff;border-radius:14px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.empty-state .ei{font-size:64px;margin-bottom:16px}
+.empty-state h3{font-size:18px;font-weight:700;color:#0f172a;margin-bottom:8px}
+.empty-state p{font-size:14px;color:#64748b}
+/* Benefits */
+.benefits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+@media(max-width:768px){.benefits-grid{grid-template-columns:1fr}}
+.ben-card{background:#fff;border-radius:16px;padding:28px;box-shadow:0 1px 8px rgba(0,0,0,.06);border:1.5px solid #f1f5f9;text-align:center;transition:all .2s}
+.ben-card:hover{border-color:#bfdbfe;transform:translateY(-3px)}
+.ben-icon{font-size:40px;margin-bottom:16px;display:block}
+.ben-card h3{font-size:17px;font-weight:700;color:#0f172a;margin-bottom:10px}
+.ben-card p{font-size:14px;color:#64748b;line-height:1.75}
+/* CTA */
+.cta-section{background:url('images/background.jpg') center center/cover no-repeat;padding:100px 5%;text-align:center;position:relative}
+.cta-section::before{content:'';position:absolute;inset:0;background:rgba(10,15,40,.80)}
+.cta-inner{position:relative;z-index:1;max-width:700px;margin:0 auto}
+.cta-section h2{font-size:clamp(26px,4vw,44px);font-weight:800;color:#fff;margin-bottom:14px;line-height:1.2}
+.cta-section p{font-size:17px;color:rgba(255,255,255,.7);margin-bottom:36px;line-height:1.75}
+.cta-btns{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.cta-btn-main{padding:14px 36px;background:#fff;color:#1e3a8a;border-radius:11px;font-size:16px;font-weight:800;text-decoration:none;transition:all .2s}
+.cta-btn-main:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.3)}
+.cta-btn-sec{padding:14px 32px;background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.2);border-radius:11px;font-size:16px;font-weight:600;text-decoration:none;transition:all .2s}
+.cta-btn-sec:hover{background:rgba(255,255,255,.2)}
+</style>
+</head>
+<body>
+<div id="header"></div>
+
+<!-- HERO -->
+<section class="page-hero">
+    <div class="page-hero-content">
+        <div class="page-badge">🎓 Internship Opportunities</div>
+        <h1>Launch Your Career With Real Experience</h1>
+        <p>Explore verified internships from top companies. Apply with your CV and start building your professional future today.</p>
+        <div class="hero-search">
+            <input type="text" id="heroSearch" placeholder="Search internships, companies, skills...">
+            <button onclick="searchInternships()">🔍 Search</button>
+        </div>
+    </div>
+</section>
+
+<!-- FILTER + GRID -->
+<section class="pg-section">
+    <div class="pg-inner">
+        <div class="filter-bar">
+            <div class="filter-tabs">
+                <button class="ftab active" onclick="filterType('all',this)">All</button>
+                <button class="ftab" onclick="filterType('remote',this)">🌐 Remote</button>
+                <button class="ftab" onclick="filterType('onsite',this)">🏢 On-site</button>
+                <button class="ftab" onclick="filterType('tech',this)">💻 Tech</button>
+                <button class="ftab" onclick="filterType('design',this)">🎨 Design</button>
+                <button class="ftab" onclick="filterType('business',this)">📊 Business</button>
+            </div>
+            <span class="results-count">Showing <strong id="countDisplay">6</strong> internships</span>
+        </div>
+
+        <div class="intern-grid" id="internGrid">
+            <div class="icard" data-type="tech onsite">
+                <div class="icard-top">
+                    <div class="co-logo">💻</div>
+                    <div class="icard-info">
+                        <h3>Frontend Developer Intern</h3>
+                        <p class="co-name">🏢 TechNova Solutions</p>
+                    </div>
+                </div>
+                <div class="icard-chips">
+                    <span class="chip loc">📍 Addis Ababa</span>
+                    <span class="chip type">Internship</span>
+                    <span class="chip salary">💰 5,000 ETB/mo</span>
+                    <span class="chip deadline">⏰ Jun 30, 2026</span>
+                </div>
+                <p class="icard-desc">Work with modern web technologies including HTML, CSS, JavaScript, and React. Build real features for production applications.</p>
+                <div class="icard-foot">
+                    <span class="posted-date">Posted May 1, 2026</span>
+                    <a href="login.html" class="apply-btn">Apply Now →</a>
+                </div>
+            </div>
+
+            <div class="icard" data-type="design remote">
+                <div class="icard-top">
+                    <div class="co-logo">🎨</div>
+                    <div class="icard-info">
+                        <h3>UI/UX Design Intern</h3>
+                        <p class="co-name">🏢 Digital Spark Ltd</p>
+                    </div>
+                </div>
+                <div class="icard-chips">
+                    <span class="chip remote">🌐 Remote</span>
+                    <span class="chip type">Internship</span>
+                    <span class="chip salary">💰 Negotiable</span>
+                    <span class="chip deadline">⏰ Jul 15, 2026</span>
+                </div>
+                <p class="icard-desc">Design modern user interfaces and improve user experience systems. Work with Figma, Adobe XD, and design systems.</p>
+                <div class="icard-foot">
+                    <span class="posted-date">Posted May 2, 2026</span>
+                    <a href="login.html" class="apply-btn">Apply Now →</a>
+                </div>
+            </div>
+
+            <div class="icard" data-type="tech onsite">
+                <div class="icard-top">
+                    <div class="co-logo">⚙️</div>
+                    <div class="icard-info">
+                        <h3>Backend Developer Intern</h3>
+                        <p class="co-name">🏢 FutureSoft Africa</p>
+                    </div>
+                </div>
+                <div class="icard-chips">
+                    <span class="chip loc">📍 Addis Ababa</span>
+                    <span class="chip type">Internship</span>
+                    <span class="chip salary">💰 4,500 ETB/mo</span>
+                    <span class="chip deadline">⏰ Jun 20, 2026</span>
+                </div>
+                <p class="icard-desc">Develop server-side logic using PHP and Node.js. Work on database integration, APIs, and system architecture.</p>
+                <div class="icard-foot">
+                    <span class="posted-date">Posted Apr 28, 2026</span>
+                    <a href="login.html" class="apply-btn">Apply Now →</a>
+                </div>
+            </div>
+
+            <div class="icard" data-type="tech remote">
+                <div class="icard-top">
+                    <div class="co-logo">📊</div>
+                    <div class="icard-info">
+                        <h3>Data Analyst Intern</h3>
+                        <p class="co-name">🏢 CloudVerse Inc</p>
+                    </div>
+                </div>
+                <div class="icard-chips">
+                    <span class="chip remote">🌐 Remote</span>
+                    <span class="chip type">Internship</span>
+                    <span class="chip salary">💰 Paid</span>
+                    <span class="chip deadline">⏰ Jul 1, 2026</span>
+                </div>
+                <p class="icard-desc">Analyze data trends and support business decision-making. Work with Python, Excel, and data visualization tools.</p>
+                <div class="icard-foot">
+                    <span class="posted-date">Posted May 3, 2026</span>
+                    <a href="login.html" class="apply-btn">Apply Now →</a>
+                </div>
+            </div>
+
+            <div class="icard" data-type="business onsite">
+                <div class="icard-top">
+                    <div class="co-logo">📣</div>
+                    <div class="icard-info">
+                        <h3>Digital Marketing Intern</h3>
+                        <p class="co-name">🏢 InnovateX</p>
+                    </div>
+                </div>
+                <div class="icard-chips">
+                    <span class="chip loc">📍 Addis Ababa</span>
+                    <span class="chip type">Internship</span>
+                    <span class="chip salary">💰 3,000 ETB/mo</span>
+                    <span class="chip deadline">⏰ Jun 25, 2026</span>
+                </div>
+                <p class="icard-desc">Work on digital marketing campaigns, social media strategy, SEO, and content creation for a fast-growing startup.</p>
+                <div class="icard-foot">
+                    <span class="posted-date">Posted Apr 30, 2026</span>
+                    <a href="login.html" class="apply-btn">Apply Now →</a>
+                </div>
+            </div>
+
+            <div class="icard" data-type="tech remote">
+                <div class="icard-top">
+                    <div class="co-logo">🔐</div>
+                    <div class="icard-info">
+                        <h3>Cybersecurity Intern</h3>
+                        <p class="co-name">🏢 Global Systems Hub</p>
+                    </div>
+                </div>
+                <div class="icard-chips">
+                    <span class="chip remote">🌐 Remote</span>
+                    <span class="chip type">Internship</span>
+                    <span class="chip salary">💰 Paid</span>
+                    <span class="chip deadline">⏰ Jul 10, 2026</span>
+                </div>
+                <p class="icard-desc">Learn system security, penetration testing, network protection, and ethical hacking in a real-world environment.</p>
+                <div class="icard-foot">
+                    <span class="posted-date">Posted May 4, 2026</span>
+                    <a href="login.html" class="apply-btn">Apply Now →</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="noResults" style="display:none">
+            <div class="empty-state">
+                <div class="ei">🔍</div>
+                <h3>No internships found</h3>
+                <p>Try adjusting your search or filters. New opportunities are added every week.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WHY INTERN -->
+<section class="pg-section gray">
+    <div class="pg-inner text-center">
+        <div class="sec-label">🌟 Why Intern?</div>
+        <h2 class="sec-title">Benefits of Doing an Internship</h2>
+        <p class="sec-sub">Internships are the fastest way to launch your career and stand out to employers.</p>
+        <div class="benefits-grid">
+            <div class="ben-card">
+                <span class="ben-icon">💼</span>
+                <h3>Real Work Experience</h3>
+                <p>Apply what you've learned in class to real projects. Build a portfolio that impresses employers.</p>
+            </div>
+            <div class="ben-card">
+                <span class="ben-icon">🤝</span>
+                <h3>Professional Network</h3>
+                <p>Connect with industry professionals, mentors, and peers who can open doors for your career.</p>
+            </div>
+            <div class="ben-card">
+                <span class="ben-icon">💰</span>
+                <h3>Earn While You Learn</h3>
+                <p>Many internships are paid. Gain financial independence while building your skills and experience.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="cta-inner">
+        <h2>Ready to Start Your Career?</h2>
+        <p>Create a free account, upload your CV, and apply to internships in minutes.</p>
+        <div class="cta-btns">
+            <a href="register.html" class="cta-btn-main">🚀 Create Free Account</a>
+            <a href="login.html" class="cta-btn-sec">Sign In →</a>
+        </div>
+    </div>
+</section>
+
+<div id="footer"></div>
+<script src="js/script.js"></script>
+<script>
+const cards = document.querySelectorAll('.icard');
+
+function updateCount() {
+    const visible = [...cards].filter(c => c.style.display !== 'none').length;
+    document.getElementById('countDisplay').textContent = visible;
+    document.getElementById('noResults').style.display = visible === 0 ? '' : 'none';
+}
+
+function filterType(type, btn) {
+    document.querySelectorAll('.ftab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    cards.forEach(c => {
+        c.style.display = (type === 'all' || c.dataset.type.includes(type)) ? '' : 'none';
+    });
+    updateCount();
+}
+
+function searchInternships() {
+    const q = document.getElementById('heroSearch').value.toLowerCase();
+    cards.forEach(c => {
+        c.style.display = c.innerText.toLowerCase().includes(q) ? '' : 'none';
+    });
+    updateCount();
+}
+
+document.getElementById('heroSearch').addEventListener('keyup', searchInternships);
+</script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opportunities | Digital Business Hub</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+button{width:auto !important;display:inline-flex !important;font-family:inherit}
+
+.page-hero{min-height:55vh;background:url('images/background.jpg') center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 5% 60px;position:relative}
+.page-hero::before{content:'';position:absolute;inset:0;background:rgba(10,15,40,.76)}
+.page-hero-inner{position:relative;z-index:1;max-width:720px;margin:0 auto}
+.pg-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(37,99,235,.25);border:1px solid rgba(37,99,235,.4);color:#93c5fd;padding:5px 16px;border-radius:99px;font-size:12px;font-weight:700;margin-bottom:20px}
+.page-hero h1{font-size:clamp(30px,5vw,52px) !important;font-weight:800;color:#fff !important;line-height:1.15;margin-bottom:12px}
+.page-hero p{font-size:clamp(14px,2vw,17px) !important;color:rgba(255,255,255,.72) !important;line-height:1.75;margin-bottom:32px !important}
+.hero-search{display:flex;gap:10px;max-width:560px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.hero-search input{flex:1;min-width:200px;padding:13px 18px !important;border:none !important;border-radius:10px !important;font-size:15px !important;color:#0f172a !important;outline:none;font-family:inherit;background:#fff !important;box-shadow:none !important}
+.hero-search button{padding:13px 24px !important;background:#2563eb !important;color:#fff !important;border:none !important;border-radius:10px !important;font-size:15px !important;font-weight:700;cursor:pointer;white-space:nowrap;width:auto !important}
+.hero-search button:hover{opacity:.88;transform:none !important}
+
+/* Filter bar */
+.filter-section{background:#fff;padding:24px 5%;border-bottom:1px solid #f1f5f9}
+.filter-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.filter-tabs{display:flex !important;flex-direction:row !important;flex-wrap:wrap;gap:8px;align-items:center}
+.ftab{display:inline-flex !important;align-items:center;gap:5px;padding:8px 18px !important;border-radius:99px !important;border:1.5px solid #e2e8f0 !important;background:#fff !important;color:#64748b !important;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap;width:auto !important;height:auto !important}
+.ftab:hover{border-color:#2563eb !important;color:#2563eb !important;background:#fff !important;transform:none !important}
+.ftab.on{background:#2563eb !important;border-color:#2563eb !important;color:#fff !important}
+.results-info{font-size:13px;color:#64748b;white-space:nowrap}
+.results-info strong{color:#0f172a}
+
+/* Main */
+.opp-main{padding:36px 5%;background:#f8fafc;min-height:400px}
+.opp-inner{max-width:1100px;margin:0 auto}
+
+/* Job cards grid */
+.jobs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.job-card{background:#fff;border-radius:14px;padding:24px;box-shadow:0 1px 8px rgba(0,0,0,.07);border:1.5px solid #f1f5f9;transition:all .2s;display:flex;flex-direction:column;gap:14px}
+.job-card:hover{border-color:#bfdbfe;transform:translateY(-3px);box-shadow:0 10px 28px rgba(37,99,235,.1)}
+.jcard-top{display:flex;align-items:flex-start;gap:12px}
+.co-av{width:46px;height:46px;border-radius:11px;background:linear-gradient(135deg,#eff6ff,#dbeafe);color:#2563eb;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid #e0e7ff}
+.jcard-info h3{font-size:15px;font-weight:700;color:#0f172a;margin-bottom:3px;line-height:1.3}
+.jcard-info .co-name{font-size:12px;color:#64748b}
+.jcard-chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;padding:3px 9px;border-radius:6px}
+.chip.loc{background:#f8fafc;color:#64748b;border:1px solid #e2e8f0}
+.chip.type-intern{background:#eff6ff;color:#2563eb}
+.chip.type-full{background:#f0fdf4;color:#16a34a}
+.chip.type-part{background:#fffbeb;color:#d97706}
+.chip.type-other{background:#f5f3ff;color:#7c3aed}
+.chip.salary{background:#fdf4ff;color:#9333ea}
+.chip.deadline{background:#fffbeb;color:#d97706}
+.jcard-foot{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid #f1f5f9;margin-top:auto}
+.posted-date{font-size:11px;color:#94a3b8}
+.apply-btn{display:inline-flex !important;align-items:center;gap:5px;padding:9px 20px !important;background:#2563eb !important;color:#fff !important;border-radius:9px !important;font-size:13px !important;font-weight:700;text-decoration:none;transition:all .15s;border:none !important;cursor:pointer;width:auto !important}
+.apply-btn:hover{background:#1d4ed8 !important;transform:translateY(-1px) !important}
+
+/* Loading */
+.loading-state{text-align:center;padding:60px;color:#94a3b8;grid-column:1/-1}
+.loading-state .spin{font-size:40px;display:block;margin-bottom:12px;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.empty-state{text-align:center;padding:60px;color:#94a3b8;grid-column:1/-1;background:#fff;border-radius:14px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.empty-state .ei{font-size:56px;margin-bottom:12px}
+.empty-state h3{font-size:17px;font-weight:700;color:#0f172a;margin-bottom:8px}
+.empty-state p{font-size:13px}
+
+/* CTA */
+.res-cta{background:url('images/background.jpg') center/cover no-repeat;padding:80px 5%;text-align:center;position:relative}
+.res-cta::before{content:'';position:absolute;inset:0;background:rgba(10,15,40,.80)}
+.res-cta-inner{position:relative;z-index:1;max-width:640px;margin:0 auto}
+.res-cta h2{font-size:clamp(24px,4vw,40px);font-weight:800;color:#fff;margin-bottom:12px;line-height:1.2}
+.res-cta p{font-size:16px;color:rgba(255,255,255,.7);margin-bottom:32px;line-height:1.75}
+.res-cta-btns{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.res-cta-main{padding:13px 32px;background:#fff;color:#1e3a8a;border-radius:10px;font-size:15px;font-weight:800;text-decoration:none;transition:all .2s;display:inline-block}
+.res-cta-main:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.3)}
+.res-cta-sec{padding:13px 28px;background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.2);border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;transition:all .2s;display:inline-block}
+.res-cta-sec:hover{background:rgba(255,255,255,.2)}
+</style>
+</head>
+<body>
+
+<div id="header"></div>
+
+<!-- HERO -->
+<section class="page-hero">
+    <div class="page-hero-inner">
+        <div class="pg-badge">💼 Career Opportunities</div>
+        <h1>Discover Real Career Opportunities</h1>
+        <p>Browse verified internships and jobs from top companies. Apply with your CV in one click.</p>
+        <div class="hero-search">
+            <input type="text" id="heroSearch" placeholder="Search job title, company, location...">
+            <button onclick="doSearch()">🔍 Search</button>
+        </div>
+    </div>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filter-section">
+    <div class="filter-inner">
+        <div class="filter-tabs">
+            <button class="ftab on" onclick="filterType('',this)">All</button>
+            <button class="ftab" onclick="filterType('Internship',this)">🎓 Internship</button>
+            <button class="ftab" onclick="filterType('Full-time',this)">💼 Full-time</button>
+            <button class="ftab" onclick="filterType('Part-time',this)">⏰ Part-time</button>
+        </div>
+        <span class="results-info">Showing <strong id="jobCount">0</strong> opportunities</span>
+    </div>
+</div>
+
+<!-- JOBS -->
+<div class="opp-main">
+    <div class="opp-inner">
+        <div class="jobs-grid" id="jobsGrid">
+            <div class="loading-state">
+                <span class="spin">⏳</span>
+                <p>Loading opportunities...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA -->
+<div class="res-cta">
+    <div class="res-cta-inner">
+        <h2>Want to See More Jobs?</h2>
+        <p>Create a free account to apply, track applications, and get notified of new opportunities.</p>
+        <div class="res-cta-btns">
+            <a href="register.html" class="res-cta-main">🚀 Create Free Account</a>
+            <a href="login.html" class="res-cta-sec">Sign In →</a>
+        </div>
+    </div>
+</div>
+
+<div id="footer"></div>
+
+<script defer src="js/script.js"></script>
+<script>
+let allJobs   = [];
+let activeType = '';
+
+function fetchJobs(search, type) {
+    const params = new URLSearchParams();
+    if (search) params.set('search', search);
+    if (type)   params.set('type',   type);
+
+    document.getElementById('jobsGrid').innerHTML = '<div class="loading-state"><span class="spin">⏳</span><p>Loading...</p></div>';
+
+    fetch('/digital_business_hub/backend/public-jobs.php?' + params.toString())
+        .then(r => r.json())
+        .then(data => {
+            allJobs = data;
+            renderJobs(data);
+        })
+        .catch(() => {
+            document.getElementById('jobsGrid').innerHTML = '<div class="empty-state"><div class="ei">⚠️</div><h3>Could not load jobs</h3><p>Please try again later.</p></div>';
+        });
+}
+
+function renderJobs(jobs) {
+    const grid = document.getElementById('jobsGrid');
+    document.getElementById('jobCount').textContent = jobs.length;
+
+    if (!jobs.length) {
+        grid.innerHTML = '<div class="empty-state"><div class="ei">🔍</div><h3>No opportunities found</h3><p>Try adjusting your search or check back later for new listings.</p></div>';
+        return;
+    }
+
+    grid.innerHTML = jobs.map(j => {
+        const initial  = (j.company_name || 'C').charAt(0).toUpperCase();
+        const jt       = (j.type || '').toLowerCase().replace(/[-\s]/g,'');
+        const typeClass = jt.includes('intern') ? 'type-intern' : jt.includes('full') ? 'type-full' : jt.includes('part') ? 'type-part' : 'type-other';
+        const posted   = new Date(j.created_at).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+        const deadline = j.deadline ? `<span class="chip deadline">⏰ ${new Date(j.deadline).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</span>` : '';
+        const salary   = j.salary   ? `<span class="chip salary">💰 ${esc(j.salary)}</span>` : '';
+        const loginUrl = '/digital_business_hub/frontend/login.html';
+
+        return `
+        <div class="job-card">
+            <div class="jcard-top">
+                <div class="co-av">${initial}</div>
+                <div class="jcard-info">
+                    <h3>${esc(j.job_title)}</h3>
+                    <div class="co-name">🏢 ${esc(j.company_name)}</div>
+                </div>
+            </div>
+            <div class="jcard-chips">
+                ${j.location ? `<span class="chip loc">📍 ${esc(j.location)}</span>` : ''}
+                <span class="chip ${typeClass}">${esc(j.type || 'Job')}</span>
+                ${salary}${deadline}
+            </div>
+            <div class="jcard-foot">
+                <span class="posted-date">Posted ${posted}</span>
+                <a href="${loginUrl}" class="apply-btn">Apply Now →</a>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+function esc(str) {
+    return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function filterType(type, btn) {
+    activeType = type;
+    document.querySelectorAll('.ftab').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    fetchJobs(document.getElementById('heroSearch').value.trim(), type);
+}
+
+function doSearch() {
+    fetchJobs(document.getElementById('heroSearch').value.trim(), activeType);
+}
+
+document.getElementById('heroSearch').addEventListener('keyup', function(e) {
+    if (e.key === 'Enter') doSearch();
+});
+
+/* Initial load */
+fetchJobs('', '');
+</script>
+</body>
+</html>
